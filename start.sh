@@ -2,7 +2,7 @@
 mkdir -p /app/hls
 python3 -m http.server 8080 --directory /app/hls &
 
-curl -L -A "Mozilla/5.0" "https://muzyczneradio.pl" -o /app/logo.png
+python3 -c "import urllib.request; req = urllib.request.Request('https://muzyczneradio.pl', headers={'User-Agent': 'Mozilla/5.0'}); open('/app/logo.png', 'wb').write(urllib.request.urlopen(req).read())"
 
 ffmpeg -re -loop 1 -framerate 2 -i /app/logo.png \
 -user_agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" -i "https://revma.com" \
