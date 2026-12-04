@@ -12,9 +12,7 @@ class CORSHandler(SimpleHTTPRequestHandler):
 HTTPServer(("0.0.0.0", 8080), CORSHandler).serve_forever()
 ' &
 
-HOST="http://technologicznie.net"
-PLIK="/muzyczne_radio_192.mp3"
-RADIO_URL="${HOST}${PLIK}"
+RADIO_URL="http://stream3.technologicznie.net/muzyczne_radio_192.mp3"
 
 ffmpeg -loglevel error -re -loop 1 -framerate 10 -i /app/muzyczne.jpg \
 -user_agent "Mozilla/5.0" -i "$RADIO_URL" \
